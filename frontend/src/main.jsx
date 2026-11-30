@@ -8,6 +8,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/manrope'
 import './styles.css'
 import { useApi } from './api'
+import { LiveCostMeter } from './LiveCostMeter'
 import {
   AlertList, AlertState, ChartKey, Empty, ErrorNotice, Metric, PageHeader, PanelHeading, PeriodSwitch,
   ReadingTrend, Recommendations, Result, RoomBarChart, RoomStatus, RoomTile, Select, Source, Trend,
@@ -91,7 +92,7 @@ function DashboardMetrics({ rooms, today, config }) {
   </div>
 }
 
-function Overview({ rooms, config, alerts, names }) {
+function Overview({ rooms, roomsError, config, alerts, names }) {
   const [period, setPeriod] = useState('recent')
   const [roomId, setRoomId] = useState('')
   const recent = period === 'recent'
@@ -105,6 +106,7 @@ function Overview({ rooms, config, alerts, names }) {
     <PageHeader title="Energy overview" description="Track campus electricity use, costs, and carbon emissions." date={rooms.as_of} />
     {period !== 'today' && today.error && <ErrorNotice message={today.error} cached={!!today.data} retry={today.retry} />}
     <DashboardMetrics rooms={rooms} today={today.data} config={config} />
+    <LiveCostMeter telemetry={rooms} today={today} config={config} telemetryError={roomsError} />
     <div className="dashboard-grid">
       <section className="panel usage-panel">
         <PanelHeading title="Energy consumption" description={recent ? recentDescription :
@@ -339,7 +341,7 @@ function App() {
             case 'rooms': return <Rooms rooms={data.rooms} selectedId={route.room} config={config.data} />
             case 'alerts': return <Alerts state={alerts} rooms={data.rooms} names={names} />
             case 'carbon': return <Carbon rooms={data.rooms} config={config.data} />
-            default: return <Overview rooms={data} alerts={alerts} names={names} config={config.data} />
+            default: return <Overview rooms={data} roomsError={rooms.error} alerts={alerts} names={names} config={config.data} />
           }
         }}</Result>
         {rooms.data && <footer className="footer">

@@ -111,6 +111,34 @@ strong { font-weight: 670; }
 }
 .metric-value small { letter-spacing: normal; margin-left: 5px; font: 650 .86rem var(--font-sans); color: #5f756b; white-space: nowrap; }
 .metric-detail { font-size: 12px; line-height: 1.45; color: var(--soft); }
+.live-cost-meter {
+  --meter-ink: #52635a;
+  --meter-fill: #edf2ef;
+  --meter-border: #e2ebe6;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center; gap: 14px 22px; border-color: var(--meter-border);
+  background: linear-gradient(105deg, var(--meter-fill), #fff 58%);
+}
+.live-cost-meter[data-state="normal"] { --meter-ink: #176140; --meter-fill: #e9f7ee; --meter-border: #cfebdb; }
+.live-cost-meter[data-state="high"] { --meter-ink: #874910; --meter-fill: #fff1d9; --meter-border: #f2dfba; }
+.live-cost-meter[data-state="anomaly"] { --meter-ink: #a22d39; --meter-fill: #fde9e9; --meter-border: #f5cfd2; }
+.live-cost-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.live-cost-heading h2 { font-size: 18px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+.live-cost-icon, .live-cost-status { color: var(--meter-ink); background: var(--meter-fill); }
+.live-cost-heading p, .live-cost-total > p:last-child, .live-cost-health p {
+  color: var(--muted); font-size: .81rem; line-height: 1.4; margin-top: 4px;
+}
+.live-cost-total { text-align: center; min-width: 0; }
+.live-cost-value {
+  font: 805 clamp(26px, 3vw, 38px)/1.1 "Manrope Variable", sans-serif;
+  letter-spacing: -.045em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  color: var(--meter-ink);
+}
+.live-cost-health { text-align: right; }
+.live-cost-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .76rem; font-weight: 690; line-height: 1.4; border-radius: 999px; padding: 5px 9px;
+}
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.84fr) minmax(286px, 1fr); gap: 17px; }
 .panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
 .panel-heading h2 { font-size: 19px; font-weight: 800; letter-spacing: -.028em; line-height: 1.2; }
@@ -220,6 +248,9 @@ tbody tr:hover { background: #f9fcfa; }
   .chart-frame { height: 244px; }
 }
 @media (max-width: 760px) {
+  .live-cost-meter { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .live-cost-heading { grid-column: 1 / -1; }
+  .live-cost-total { text-align: left; }
   .shell { display: block; }
   .sidebar { position: fixed; left: 0; top: 0; height: 100dvh; max-width: 85vw; width: 243px; transform: translateX(-101%); visibility: hidden; transition: transform .18s ease, visibility .18s; }
   .sidebar.open { visibility: visible; transform: translateX(0); }
